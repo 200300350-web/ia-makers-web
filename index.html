@@ -19,14 +19,40 @@
         }
         
         .reveal {
-            opacity: 0;
-            transform: translateY(30px); 
-            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(28px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+/* Textura sutil de ruido cinematográfico */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Tarjetas estilo vidrio oscuro con borde ultra fino */
+.fragment-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fragment-card:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+}
 
         /* --- CÁMARA 3D Y BARAJA ESTILO FRAGMENT --- */
         #scene-3d {
@@ -83,9 +109,11 @@
     </style>
 </head>
 <body class="antialiased tracking-tight relative">
-
+    <canvas id="webgl-bg" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+<!-- Escenario 3D Interactivo (WebGL) -->
+    <canvas id="webgl-bg" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
     <!-- NAVEGACIÓN -->
-    <nav class="fixed top-0 left-0 w-full z-50 bg-[#050505]/80 backdrop-blur-2xl border-b border-white/5 transition-all">
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#050505]/60/80 backdrop-blur-2xl border-b border-white/5 transition-all">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center z-50 relative">
             <a href="#hero" class="flex items-center cursor-pointer transition-opacity hover:opacity-70">
                 <!-- Se removió el filtro para mostrar tu logo en sus colores originales -->
@@ -550,6 +578,202 @@
             }
         });
     
+    </script>
+<!-- CASCADA 3D DE ACRÍLICOS (Estilo Fragment + Scroll Infinito) -->
+    <script type="module">
+        import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+        const canvas = document.getElementById('webgl-bg');
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 11);
+
+        const renderer = new THREE.WebGLRenderer({
+            canvas,
+            alpha: true,
+            antialias: true,
+            powerPreference: 'high-performance'
+        });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.25;
+
+        // Iluminación de estudio para reflejos metálicos/acrílicos
+        scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+
+        const topLight = new THREE.DirectionalLight(0xffffff, 3.0);
+        topLight.position.set(5, 8, 6);
+        scene.add(topLight);
+
+        const rimLight = new THREE.DirectionalLight(0xa1a1aa, 2.2);
+        rimLight.position.set(-6, -4, 4);
+        scene.add(rimLight);
+
+        const accentLight = new THREE.PointLight(0x38bdf8, 6, 20);
+        accentLight.position.set(3, 2, 5);
+        scene.add(accentLight);
+
+        // Función para crear un rectángulo con esquinas redondeadas
+        const createRoundedRect = (w, h, r) => {
+            const s = new THREE.Shape();
+            const x = -w / 2, y = -h / 2;
+            s.moveTo(x + r, y);
+            s.lineTo(x + w - r, y);
+            s.quadraticCurveTo(x + w, y, x + w, y + r);
+            s.lineTo(x + w, y + h - r);
+            s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            s.lineTo(x + r, y + h);
+            s.quadraticCurveTo(x, y + h, x, y + h - r);
+            s.lineTo(x, y + r);
+            s.quadraticCurveTo(x, y, x + r, y);
+            return s;
+        };
+
+        // Geometría 3D del cuerpo del acrílico (con biselado elegante)
+        const cardW = 2.0, cardH = 2.6, radius = 0.22;
+        const shape = createRoundedRect(cardW, cardH, radius);
+
+        const bodyGeo = new THREE.ExtrudeGeometry(shape, {
+            depth: 0.08,
+            bevelEnabled: true,
+            bevelThickness: 0.035,
+            bevelSize: 0.035,
+            bevelSegments: 4
+        });
+        bodyGeo.center();
+
+        // Geometría frontal para tus imágenes (con UVs normalizados 0 a 1)
+        const faceGeo = new THREE.PlaneGeometry(cardW * 0.86, cardH * 0.86);
+
+        // Material oscuro tipo acrílico/aluminio cepillado para el cuerpo
+        const bodyMat = new THREE.MeshPhysicalMaterial({
+            color: 0x121215,
+            metalness: 0.75,
+            roughness: 0.18,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.08
+        });
+
+        // Cargar tus 5 acrílicos reales
+        const loader = new THREE.TextureLoader();
+        const imagePaths = [
+            './acrilico1.png',
+            './acrilico2.png',
+            './acrilico3.png',
+            './acrilico4.png',
+            './acrilico5.png'
+        ];
+        const textures = imagePaths.map((path) => {
+            const tex = loader.load(path);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            return tex;
+        });
+
+        // Ruta curva 3D en cascada (idéntica a la diagonal de Fragment)
+        const curve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-4.5, 5.2, -3.5),
+            new THREE.Vector3(-1.2, 2.6, -1.0),
+            new THREE.Vector3(1.6, 0.2, 0.6),
+            new THREE.Vector3(4.2, -1.6, -0.8),
+            new THREE.Vector3(7.5, -2.8, -3.8)
+        ]);
+
+        // Crear 12 placas en fila continua
+        const totalCards = 12;
+        const cards = [];
+        const cascadeGroup = new THREE.Group();
+        scene.add(cascadeGroup);
+
+        for (let i = 0; i < totalCards; i++) {
+            const cardGroup = new THREE.Group();
+
+            // Cuerpo 3D biselado
+            const body = new THREE.Mesh(bodyGeo, bodyMat);
+            cardGroup.add(body);
+
+            // Cara frontal con tu diseño de acrílico
+            const tex = textures[i % textures.length];
+            const faceMat = new THREE.MeshStandardMaterial({
+                map: tex,
+                transparent: true,
+                roughness: 0.25,
+                metalness: 0.1
+            });
+            const face = new THREE.Mesh(faceGeo, faceMat);
+            face.position.z = 0.08;
+            cardGroup.add(face);
+
+            cascadeGroup.add(cardGroup);
+            cards.push({ mesh: cardGroup, offset: i / totalCards });
+        }
+
+        // Control de Scroll e inercia suave
+        let targetScroll = 0;
+        let currentScroll = 0;
+        const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+
+        const onScroll = () => {
+            const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            targetScroll = window.scrollY / max;
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+            mouse.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        });
+
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const clock = new THREE.Clock();
+
+        const animate = () => {
+            requestAnimationFrame(animate);
+            const elapsed = clock.getElapsedTime();
+
+            currentScroll = lerp(currentScroll, targetScroll, 0.055);
+            mouse.x = lerp(mouse.x, mouse.targetX, 0.04);
+            mouse.y = lerp(mouse.y, mouse.targetY, 0.04);
+
+            // Ajuste responsivo para celular
+            const isMobile = window.innerWidth < 768;
+            cascadeGroup.scale.setScalar(isMobile ? 0.62 : 1.0);
+            cascadeGroup.position.x = isMobile ? -0.4 : 0.6;
+
+            // Parallax sutil con el cursor
+            cascadeGroup.rotation.y = mouse.x * 0.12;
+            cascadeGroup.rotation.x = -mouse.y * 0.08;
+
+            // Avanzar cada acrílico a lo largo de la curva según el scroll
+            cards.forEach(({ mesh, offset }) => {
+                // El * 1.8 controla qué tan rápido desfilan al bajar
+                const t = (offset + currentScroll * 1.8 + elapsed * 0.012) % 1;
+                const pos = curve.getPointAt(t);
+                mesh.position.copy(pos);
+
+                // Rotación escalonada estilo abanico 3D
+                mesh.rotation.y = -0.55 + t * 0.85;
+                mesh.rotation.x = 0.25 - t * 0.35;
+                mesh.rotation.z = -0.18 + Math.sin(t * Math.PI) * 0.12;
+
+                // Desvanecer suavemente en los extremos de la curva
+                const edgeFade = Math.sin(t * Math.PI);
+                mesh.scale.setScalar(0.7 + edgeFade * 0.35);
+            });
+
+            renderer.render(scene, camera);
+        };
+
+        animate();
     </script>
 </body>
 </html>
