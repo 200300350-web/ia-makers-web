@@ -4,124 +4,92 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IA MAKERS | Tecnología & Manufactura</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { 
-            font-family: 'Inter', sans-serif; 
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
             background-color: #050505;
             color: #ffffff;
             overflow-x: hidden;
         }
-        
-        .reveal {
-    opacity: 0;
-    filter: blur(10px);
-    transform: translateY(28px);
-    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-                filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
 
-.reveal.active {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-}
-/* Textura sutil de ruido cinematográfico */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;
-    opacity: 0.03;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Tarjetas estilo vidrio oscuro con borde ultra fino */
-.fragment-card {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.fragment-card:hover {
-    border-color: rgba(255, 255, 255, 0.18);
-}
-
-        /* --- CÁMARA 3D Y BARAJA ESTILO FRAGMENT --- */
-        #scene-3d {
-            perspective: 2000px;
-            transform-style: preserve-3d;
+        /* Textura sutil de ruido cinematográfico */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
-        
-        .deck-container {
+
+        /* Legibilidad garantizada sobre los acrílicos 3D */
+        main h1, main h2, main h3 {
+            text-shadow: 0 4px 28px rgba(0, 0, 0, 0.9);
+        }
+
+        main p {
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
+        }
+
+        /* Tarjetas interactivas con luz reactiva al cursor (Spotlight) */
+        .interactive-card {
             position: relative;
-            width: 300px;
-            height: 450px;
-            transform-style: preserve-3d;
-            transform: rotateX(15deg) rotateY(-25deg) rotateZ(5deg);
-            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        
-        #scene-3d:hover .deck-container {
-            transform: rotateX(10deg) rotateY(-15deg) rotateZ(0deg) scale(1.05);
-        }
-
-        .acrylic-card {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.01) 100%);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 24px;
-            box-shadow: -20px 20px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.2);
-            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
-            animation: float-continuous 4s ease-in-out infinite alternate;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             overflow: hidden;
+            transform-style: preserve-3d;
+            will-change: transform;
         }
 
-        .card-1 { transform: translateZ(120px) translateX(80px); animation-delay: 0s; z-index: 5; }
-        .card-2 { transform: translateZ(60px) translateX(40px); animation-delay: -0.5s; z-index: 4; }
-        .card-3 { transform: translateZ(0px) translateX(0px); animation-delay: -1s; z-index: 3; }
-        .card-4 { transform: translateZ(-60px) translateX(-40px); animation-delay: -1.5s; z-index: 2; }
-        .card-5 { transform: translateZ(-120px) translateX(-80px); animation-delay: -2s; z-index: 1; opacity: 0.5; }
+        .interactive-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            background: radial-gradient(
+                420px circle at var(--mx, 50%) var(--my, 50%),
+                rgba(56, 189, 248, 0.16),
+                rgba(255, 255, 255, 0.04) 40%,
+                transparent 70%
+            );
+        }
 
-        #scene-3d:hover .card-1 { transform: translateZ(150px) translateX(100px); }
-        #scene-3d:hover .card-2 { transform: translateZ(75px) translateX(50px); }
-        #scene-3d:hover .card-4 { transform: translateZ(-75px) translateX(-50px); }
-        #scene-3d:hover .card-5 { transform: translateZ(-150px) translateX(-100px); }
-
-        @keyframes float-continuous {
-            0% { margin-top: 0px; }
-            100% { margin-top: 15px; }
+        .interactive-card:hover::after {
+            opacity: 1;
         }
     </style>
 </head>
 <body class="antialiased tracking-tight relative">
+
+    <!-- Escenario 3D Interactivo (WebGL) -->
     <canvas id="webgl-bg" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
-<!-- Escenario 3D Interactivo (WebGL) -->
-    <canvas id="webgl-bg" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
-    <!-- NAVEGACIÓN -->
-    <nav class="fixed top-0 left-0 w-full z-50 bg-[#050505]/60/80 backdrop-blur-2xl border-b border-white/5 transition-all">
+
+    <!-- Capa protectora: oscurece la zona de texto sin apagar los acrílicos 3D -->
+    <div id="webgl-vignette" class="fixed inset-0 z-[1] pointer-events-none bg-gradient-to-r from-[#050505]/90 via-[#050505]/55 to-transparent"></div>
+
+    <!-- Barra láser de progreso en el borde superior -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] w-full bg-gradient-to-r from-sky-400 via-white to-indigo-400 origin-left scale-x-0 z-[60] pointer-events-none shadow-[0_0_12px_rgba(56,189,248,0.8)]"></div>
+
+    <!-- NAVEGACIÓN FLOTANTE -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#050505]/75 backdrop-blur-2xl border-b border-white/5 transition-all">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center z-50 relative">
             <a href="#hero" class="flex items-center cursor-pointer transition-opacity hover:opacity-70">
-                <!-- Se removió el filtro para mostrar tu logo en sus colores originales -->
                 <img src="./logo.png" alt="IA MAKERS Logo" class="h-10 md:h-12 w-auto object-contain">
             </a>
 
             <div class="flex items-center gap-8">
-                <div class="hidden md:flex gap-8 text-[11px] font-medium tracking-[0.15em] text-zinc-500 items-center">
+                <div class="hidden md:flex gap-8 text-[11px] font-medium tracking-[0.15em] text-zinc-400 items-center">
                     <a href="#hero" class="hover:text-white transition-colors">INICIO</a>
                     <a href="#about" class="hover:text-white transition-colors">NOSOTROS</a>
                     <a href="#servicios" class="hover:text-white transition-colors">SERVICIOS</a>
@@ -130,172 +98,168 @@ body::before {
                     <a href="#cotizacion" class="hover:text-white transition-colors">CONTACTO</a>
                 </div>
 
-                <button onclick="toggleCart()" class="text-zinc-300 hover:text-white transition-colors relative">
+                <button type="button" onclick="toggleCart()" class="text-zinc-300 hover:text-white transition-colors relative" aria-label="Abrir carrito">
                     <svg class="w-6 h-6 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                     <span id="cart-count" class="absolute -top-2 -right-2 bg-white text-black text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center opacity-0 transition-opacity">0</span>
                 </button>
 
-                <button onclick="toggleMobileMenu()" class="md:hidden text-zinc-300 hover:text-white transition-colors">
+                <button type="button" onclick="toggleMobileMenu()" class="md:hidden text-zinc-300 hover:text-white transition-colors" aria-label="Abrir menú">
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- PANEL MENÚ MÓVIL Y CARRITO -->
-    
-        <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-zinc-400"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+    <!-- PANEL MENÚ MÓVIL -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#050505]/95 backdrop-blur-xl z-[65] flex flex-col items-center justify-center gap-8 transform translate-x-full transition-transform duration-500 md:hidden">
+        <button type="button" onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-zinc-400 hover:text-white" aria-label="Cerrar menú">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
         <a href="#hero" onclick="toggleMobileMenu()" class="text-3xl font-light text-white">Inicio</a>
         <a href="#about" onclick="toggleMobileMenu()" class="text-3xl font-light text-white">Nosotros</a>
         <a href="#servicios" onclick="toggleMobileMenu()" class="text-3xl font-light text-white">Servicios</a>
         <a href="#portafolio" onclick="toggleMobileMenu()" class="text-3xl font-light text-white">Proyectos</a>
         <a href="#tienda" onclick="toggleMobileMenu()" class="text-3xl font-light text-white">Tienda</a>
-        <a href="#cotizacion onclick="toggleMobileMenu()" class="text-3xl font-light text-white">Contacto</a>
+        <a href="#cotizacion" onclick="toggleMobileMenu()" class="text-3xl font-light text-white">Contacto</a>
     </div>
 
+    <!-- CARRITO DE COMPRAS -->
     <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-[#0a0a0a] border-l border-white/5 z-[70] transform translate-x-full transition-transform duration-500 flex flex-col h-screen">
         <div class="p-6 border-b border-white/5 flex justify-between mt-20 md:mt-0">
             <h2 class="text-lg font-medium text-white">Tu Pedido</h2>
-            <button onclick="toggleCart()" class="text-zinc-500 hover:text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            <button type="button" onclick="toggleCart()" class="text-zinc-500 hover:text-white" aria-label="Cerrar carrito">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
         </div>
         <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
         <div class="p-6 bg-[#050505]">
-            <div class="flex justify-between mb-6"><span class="text-zinc-500">Subtotal</span><span id="cart-total" class="text-2xl text-white">$0</span></div>
-            <button onclick="sendCartToWhatsApp()" class="w-full bg-white text-black py-4 rounded-xl font-medium">Proceder al pago</button>
+            <div class="flex justify-between mb-6"><span class="text-zinc-500">Subtotal</span><span id="cart-total" class="text-2xl text-white">$0 MXN</span></div>
+            <button type="button" onclick="sendCartToWhatsApp()" class="w-full bg-white text-black py-4 rounded-xl font-medium hover:bg-zinc-200 transition-colors">Proceder al pago</button>
         </div>
     </div>
 
-    <!-- REDES SOCIALES FLOTANTES (Estilo Fragment) -->
+    <!-- REDES SOCIALES FLOTANTES -->
     <div class="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
-        
-        <!-- Botón Facebook -->
-        <a href="https://www.facebook.com/share/1KNLnQmg6x/?mibextid=wwXIfr" target="_blank" class="w-12 h-12 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/30 hover:bg-white/10 transition-all shadow-2xl">
+        <a href="https://www.facebook.com/share/1KNLnQmg6x/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-12 h-12 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/30 hover:bg-white/10 transition-all shadow-2xl">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" /></svg>
         </a>
-        
-        <!-- Botón WhatsApp -->
-        <a href="https://wa.me/529982145011" target="_blank" class="w-12 h-12 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/30 hover:bg-white/10 transition-all shadow-2xl">
+        <a href="https://wa.me/529982145011" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-12 h-12 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/30 hover:bg-white/10 transition-all shadow-2xl">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.012c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
         </a>
     </div>
-    <main class="w-full">
+
+    <main class="w-full relative z-10">
         <!-- 1. HERO SECTION -->
         <section id="hero" class="min-h-screen w-full flex items-center px-6 md:px-12 relative z-10 overflow-hidden pt-24 md:pt-0">
-        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-20">
-            
-            <div class="text-left relative z-20">
-                <h1 class="reveal text-5xl md:text-[6rem] font-medium tracking-tighter leading-none mb-6 text-white">
-                    Piensa diferente.<br>
-                    <span class="text-zinc-500">Construye inteligente.</span>
-                </h1>
-                
-                <div class="reveal flex flex-col sm:flex-row gap-4 mt-12" style="transition-delay: 200ms;">
-                    <button onclick="document.getElementById('contacto').scrollIntoView({behavior: 'smooth'})" class="px-8 py-4 bg-white text-black rounded-full font-medium hover:bg-zinc-200 transition-colors">
-                        Iniciar un proyecto
-                    </button>
-                    <button onclick="document.getElementById('tienda').scrollIntoView({behavior: 'smooth'})" class="px-8 py-4 rounded-full font-medium border border-white/20 text-white hover:bg-white/5 transition-colors">
-                        Ver catálogo NFC
-                    </button>
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-20">
+                <div class="text-left relative z-20">
+                    <h1 class="text-5xl md:text-[6rem] font-medium tracking-tighter leading-none mb-6 text-white">
+                        Piensa diferente.<br>
+                        <span class="text-zinc-400">Construye inteligente.</span>
+                    </h1>
+
+                    <div class="flex flex-col sm:flex-row gap-4 mt-12">
+                        <button type="button" onclick="document.getElementById('cotizacion').scrollIntoView({behavior: 'smooth'})" class="px-8 py-4 bg-white text-black rounded-full font-medium hover:bg-zinc-200 transition-colors">
+                            Iniciar un proyecto
+                        </button>
+                        <button type="button" onclick="document.getElementById('tienda').scrollIntoView({behavior: 'smooth'})" class="px-8 py-4 rounded-full font-medium border border-white/20 text-white hover:bg-white/10 backdrop-blur-md transition-colors">
+                            Ver catálogo NFC
+                        </button>
+                    </div>
                 </div>
             </div>
-
-            
-            
-        </div>
-    </section>
+        </section>
 
         <!-- 2. ABOUT ME -->
         <section id="about" class="py-32 px-6 relative z-10">
             <div class="max-w-7xl mx-auto w-full">
-                <div class="reveal">
+                <div>
                     <h2 class="text-3xl md:text-5xl font-light text-white leading-tight max-w-4xl">
-                        Somos un equipo innovador, enfocado en resolver cuellos de botella mediante <span class="text-zinc-500">tecnología invisible y hardware táctil.</span>
+                        Somos un equipo innovador, enfocado en resolver cuellos de botella mediante <span class="text-zinc-400">tecnología invisible y hardware táctil.</span>
                     </h2>
                 </div>
-                
+
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/10 pt-16 mt-24">
-                    <div class="reveal">
+                    <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
                         <div class="text-6xl md:text-[8rem] font-light tracking-tighter text-white leading-none">2</div>
-                        <div class="text-[10px] font-medium tracking-[0.2em] text-zinc-500 mt-6 uppercase">Años de Experiencia</div>
+                        <div class="text-[10px] font-medium tracking-[0.2em] text-zinc-400 mt-6 uppercase">Años de Experiencia</div>
                     </div>
-                    <div class="reveal" style="transition-delay: 100ms;">
-                        <div class="text-6xl md:text-[8rem] font-light tracking-tighter text-zinc-400 leading-none">4</div>
-                        <div class="text-[10px] font-medium tracking-[0.2em] text-zinc-500 mt-6 uppercase">Ecosistemas PWA</div>
+                    <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
+                        <div class="text-6xl md:text-[8rem] font-light tracking-tighter text-zinc-300 leading-none">4</div>
+                        <div class="text-[10px] font-medium tracking-[0.2em] text-zinc-400 mt-6 uppercase">Ecosistemas PWA</div>
                     </div>
-                    <div class="reveal" style="transition-delay: 200ms;">
-                        <div class="text-6xl md:text-[8rem] font-light tracking-tighter text-zinc-600 leading-none">3</div>
-                        <div class="text-[10px] font-medium tracking-[0.2em] text-zinc-500 mt-6 uppercase">Certificaciones (IA & Code)</div>
+                    <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
+                        <div class="text-6xl md:text-[8rem] font-light tracking-tighter text-zinc-500 leading-none">3</div>
+                        <div class="text-[10px] font-medium tracking-[0.2em] text-zinc-400 mt-6 uppercase">Certificaciones (IA & Code)</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. PILARES (Restaurados) -->
-        <section id="servicios" class="py-32 px-6 relative z-10 bg-[#0a0a0a]">
+        <!-- 3. PILARES -->
+        <section id="servicios" class="py-32 px-6 relative z-10 bg-[#0a0a0a]/70 backdrop-blur-sm border-t border-white/5">
             <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row gap-16">
-                <div class="reveal w-full md:w-1/4">
-                    <span class="text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase block">Nuestros Pilares</span>
+                <div class="w-full md:w-1/4">
+                    <span class="text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase block">Nuestros Pilares</span>
                 </div>
-                
+
                 <div class="w-full md:w-3/4 flex flex-col gap-24">
-                    <div class="reveal group">
-                        <span class="text-zinc-700 text-2xl font-light block mb-4">01</span>
+                    <div class="group">
+                        <span class="text-zinc-600 text-2xl font-light block mb-4">01</span>
                         <h3 class="text-4xl md:text-6xl font-medium tracking-tighter text-white mb-6">Desarrollo Web & PWA</h3>
-                        <p class="text-zinc-500 text-lg font-light mb-8 max-w-2xl">
+                        <p class="text-zinc-400 text-lg font-light mb-8 max-w-2xl">
                             Aplicaciones web progresivas y arquitecturas digitales diseñadas para escalar con consistencia en cualquier dispositivo, sin descargas de app stores.
                         </p>
                     </div>
 
-                    <div class="reveal group">
-                        <span class="text-zinc-700 text-2xl font-light block mb-4">02</span>
+                    <div class="group">
+                        <span class="text-zinc-600 text-2xl font-light block mb-4">02</span>
                         <h3 class="text-4xl md:text-6xl font-medium tracking-tighter text-white mb-6">Smart Tags Acrílicos</h3>
-                        <p class="text-zinc-500 text-lg font-light mb-8 max-w-2xl">
+                        <p class="text-zinc-400 text-lg font-light mb-8 max-w-2xl">
                             Letreros de reseñas y tarjetas de presentación inteligentes. Hardware de acrílico premium para conectar el espacio físico con tus plataformas mediante NFC y QR.
                         </p>
-                        <!-- Imagen Smart Tags NFC / QR -->
-<div class="mt-6 max-w-md rounded-2xl overflow-hidden border border-white/10 hover:border-white/20 transition-colors">
-    <img src="./smart_tags.jpg" alt="Acrílicos Smart Tags NFC y QR IA MAKERS" class="w-full h-auto object-cover">
-</div>
+                        <div class="mt-6 max-w-md rounded-2xl overflow-hidden border border-white/10 hover:border-white/25 transition-colors">
+                            <img src="./smart_tags.jpg" alt="Acrílicos Smart Tags NFC y QR IA MAKERS" class="w-full h-auto object-cover">
+                        </div>
                     </div>
 
-                    <div class="reveal group">
-                        <span class="text-zinc-700 text-2xl font-light block mb-4">03</span>
+                    <div class="group">
+                        <span class="text-zinc-600 text-2xl font-light block mb-4">03</span>
                         <h3 class="text-4xl md:text-6xl font-medium tracking-tighter text-white mb-6">Streetwear Custom</h3>
-                        <p class="text-zinc-500 text-lg font-light mb-8 max-w-2xl">
+                        <p class="text-zinc-400 text-lg font-light mb-8 max-w-2xl">
                             Diseño y fabricación de prendas premium. Aplicamos estampado DTF y vinil textil de alta calidad para posicionar visualmente tu marca.
                         </p>
-                        <!-- Imagen Streetwear & Vinil Textil -->
-<div class="mt-6 max-w-md rounded-2xl overflow-hidden border border-white/10 hover:border-white/20 transition-colors">
-    <img src="./streetwear.png" alt="Streetwear y Vinil Textil IA MAKERS" class="w-full h-auto object-cover">
-</div>
+                        <div class="mt-6 max-w-md rounded-2xl overflow-hidden border border-white/10 hover:border-white/25 transition-colors">
+                            <img src="./streetwear.png" alt="Streetwear y Vinil Textil IA MAKERS" class="w-full h-auto object-cover">
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. PORTAFOLIO PWA (Restaurado) -->
-        <section id="portafolio" class="py-32 px-6 relative z-10">
+        <!-- 4. PORTAFOLIO PWA -->
+        <section id="portafolio" class="py-32 px-6 relative z-10 border-t border-white/5">
             <div class="max-w-7xl mx-auto w-full">
-                <span class="reveal text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase block mb-16 text-center md:text-left">Ecosistema PWA</span>
-                
+                <span class="text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase block mb-16 text-center md:text-left">Ecosistema PWA</span>
+
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="reveal bg-white/[0.02] border border-white/10 rounded-[2rem] p-10 min-h-[28rem] flex flex-col justify-between hover:bg-white/[0.04] transition-colors">
+                    <div class="bg-[#0a0a0a]/80 backdrop-blur-md border border-white/10 rounded-[2rem] p-10 min-h-[26rem] flex flex-col justify-between hover:border-white/25 transition-colors">
                         <div>
-                            <span class="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase">Logística & IA</span>
+                            <span class="text-[10px] font-medium tracking-[0.2em] text-sky-400 uppercase">Logística & IA</span>
                             <h3 class="text-3xl md:text-5xl font-medium tracking-tighter text-white mt-4 leading-tight">FleetGuard AI</h3>
                         </div>
                         <div class="mt-12">
-                            <p class="text-zinc-500 font-light text-base md:text-lg mb-8 max-w-md">Ecosistema corporativo con chatbot integrado para diagnóstico automotriz y gestión de flotillas.</p>
+                            <p class="text-zinc-400 font-light text-base md:text-lg mb-4 max-w-md">Ecosistema corporativo con chatbot integrado para diagnóstico automotriz y gestión de flotillas.</p>
                         </div>
                     </div>
 
-                    <div class="reveal bg-white/[0.02] border border-white/10 rounded-[2rem] p-10 min-h-[28rem] flex flex-col justify-between hover:bg-white/[0.04] transition-colors" style="transition-delay: 200ms;">
+                    <div class="bg-[#0a0a0a]/80 backdrop-blur-md border border-white/10 rounded-[2rem] p-10 min-h-[26rem] flex flex-col justify-between hover:border-white/25 transition-colors">
                         <div>
-                            <span class="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase">Hospitality</span>
+                            <span class="text-[10px] font-medium tracking-[0.2em] text-sky-400 uppercase">Hospitality</span>
                             <h3 class="text-3xl md:text-5xl font-medium tracking-tighter text-white mt-4 leading-tight">Wellness Guide</h3>
                         </div>
                         <div class="mt-12">
-                            <p class="text-zinc-500 font-light text-base md:text-lg mb-8 max-w-md">Interfaz progresiva diseñada para hotelería premium, optimizando el servicio de alimentos y bienestar.</p>
+                            <p class="text-zinc-400 font-light text-base md:text-lg mb-4 max-w-md">Interfaz progresiva diseñada para hotelería premium, optimizando el servicio de alimentos y bienestar.</p>
                         </div>
                     </div>
                 </div>
@@ -303,159 +267,147 @@ body::before {
         </section>
 
         <!-- 5. TIENDA NFC -->
-        <section id="tienda" class="py-32 px-6 border-t border-white/5 bg-[#0a0a0a]">
+        <section id="tienda" class="py-32 px-6 border-t border-white/5 bg-[#0a0a0a]/70 backdrop-blur-sm">
             <div class="max-w-7xl mx-auto">
-                <h2 class="reveal text-4xl md:text-5xl font-medium mb-16">Hardware NFC</h2>
+                <h2 class="text-4xl md:text-5xl font-medium mb-16">Hardware NFC</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="reveal bg-white/[0.02] border border-white/10 rounded-[2rem] p-10 flex flex-col justify-between hover:bg-white/[0.04] transition-colors">
-                        <div><span class="inline-block px-3 py-1 bg-white text-black text-[9px] font-bold rounded-full mb-6 uppercase">Más vendido</span>
-                        <h3 class="text-3xl font-medium mb-4">Acrílico NFC</h3>
-                        <p class="text-zinc-500 text-sm max-w-sm">Letrero premium con chip NFC oculto.</p></div>
-                        <div class="mt-16 flex flex-col md:flex-row md:items-center justify-between gap-6"><div class="text-3xl font-light">$400 <span class="text-xs font-medium text-zinc-600">MXN</span></div>
-                        <button onclick="addToCart('Acrílico NFC', 400)" class="bg-transparent border border-white/20 text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-white hover:text-black transition-colors">Agregar al pedido</button></div>
+                    <div class="bg-[#050505]/80 backdrop-blur-md border border-white/10 rounded-[2rem] p-10 flex flex-col justify-between hover:border-white/25 transition-colors">
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-white text-black text-[9px] font-bold rounded-full mb-6 uppercase">Más vendido</span>
+                            <h3 class="text-3xl font-medium mb-4">Acrílico NFC</h3>
+                            <p class="text-zinc-400 text-sm max-w-sm">Letrero premium con chip NFC oculto.</p>
+                        </div>
+                        <div class="mt-16 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                            <div class="text-3xl font-light">$400 <span class="text-xs font-medium text-zinc-500">MXN</span></div>
+                            <button type="button" onclick="addToCart('Acrílico NFC', 400)" class="bg-transparent border border-white/20 text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-white hover:text-black transition-colors">Agregar al pedido</button>
+                        </div>
                     </div>
-                    <div class="reveal bg-white/[0.02] border border-white/10 rounded-[2rem] p-10 flex flex-col justify-between hover:bg-white/[0.04] transition-colors">
-                        <div><span class="inline-block px-3 py-1 bg-transparent border border-zinc-600 text-zinc-400 text-[9px] font-bold rounded-full mb-6 uppercase">Básico</span>
-                        <h3 class="text-3xl font-medium mb-4">Acrílico QR</h3>
-                        <p class="text-zinc-500 text-sm max-w-sm">Base minimalista con QR grabado.</p></div>
-                        <div class="mt-16 flex flex-col md:flex-row md:items-center justify-between gap-6"><div class="text-3xl font-light">$300 <span class="text-xs font-medium text-zinc-600">MXN</span></div>
-                        <button onclick="addToCart('Acrílico QR', 300)" class="bg-transparent border border-white/20 text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-white hover:text-black transition-colors">Agregar al pedido</button></div>
+                    <div class="bg-[#050505]/80 backdrop-blur-md border border-white/10 rounded-[2rem] p-10 flex flex-col justify-between hover:border-white/25 transition-colors">
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-transparent border border-zinc-600 text-zinc-400 text-[9px] font-bold rounded-full mb-6 uppercase">Básico</span>
+                            <h3 class="text-3xl font-medium mb-4">Acrílico QR</h3>
+                            <p class="text-zinc-400 text-sm max-w-sm">Base minimalista con QR grabado.</p>
+                        </div>
+                        <div class="mt-16 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                            <div class="text-3xl font-light">$300 <span class="text-xs font-medium text-zinc-500">MXN</span></div>
+                            <button type="button" onclick="addToCart('Acrílico QR', 300)" class="bg-transparent border border-white/20 text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-white hover:text-black transition-colors">Agregar al pedido</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-       <!-- 6. COTIZACIÓN (Estilo Fragment) -->
-        <section id="cotizacion" class="py-32 px-6 relative z-10 border-t border-white/5 bg-[#050505]">
-    <div class="max-w-7xl mx-auto w-full">
-        
-        <!-- Encabezado y Tarjeta de Perfil -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-24 items-center">
-            <div class="reveal">
-                <h2 class="text-5xl md:text-[5rem] font-light tracking-tighter text-white leading-none mb-6">
-                    ¿Listo para un<br>cambio?
-                </h2>
-                <p class="text-zinc-400 text-lg font-light max-w-md mb-10">
-                    Hacer algo puede parecer fácil. Saber qué es lo correcto, qué no lo es y por qué, requiere experiencia.
-                </p>
-                
-               <!-- Tarjeta de Perfil -->
-                <div class="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6 flex flex-col sm:flex-row items-center sm:items-start gap-6 max-w-lg hover:border-white/10 transition-colors">
-                    <div class="w-16 h-16 rounded-full bg-zinc-800 flex-shrink-0 border border-white/10 overflow-hidden flex items-center justify-center">
-                        <img src="./perfil_guayabera.png" alt="Diego - IA MAKERS" class="w-full h-full object-cover">
-                    </div>
-                    <p class="text-sm font-light text-zinc-400 text-center sm:text-left">
-                        Estoy disponible para proyectos enfocados, colaboraciones continuas y desarrollo tecnológico de hardware NFC y PWAs.
-                    </p>
-                </div> 
-            </div>
+        <!-- 6. COTIZACIÓN -->
+        <section id="cotizacion" class="py-32 px-6 relative z-10 border-t border-white/5 bg-[#050505]/80 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto w-full">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-24 items-center">
+                    <div>
+                        <h2 class="text-5xl md:text-[5rem] font-light tracking-tighter text-white leading-none mb-6">
+                            ¿Listo para un<br>cambio?
+                        </h2>
+                        <p class="text-zinc-400 text-lg font-light max-w-md mb-10">
+                            Hacer algo puede parecer fácil. Saber qué es lo correcto, qué no lo es y por qué, requiere experiencia.
+                        </p>
 
-            <!-- Gráfico 3D de acompañamiento en Cotización -->
-            <div class="hidden md:flex h-[400px] items-center justify-center relative reveal" style="transition-delay: 200ms;">
-                <div id="scene-3d-contact" class="deck-container scale-75 opacity-50">
-                    <div class="acrylic-card card-3"><img src="./acrilico3.png" class="w-4/5 object-contain" alt=""></div>
-                    <div class="acrylic-card card-1"><img src="./acrilico1.png" class="w-4/5 object-contain" alt=""></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Formulario en Grid -->
-        <div class="reveal pt-12 border-t border-white/5">
-            <h3 class="text-3xl md:text-4xl font-light tracking-tighter text-white mb-10">Inicia tu cotización</h3>
-            
-            <form id="whatsapp-form" class="max-w-4xl" onsubmit="event.preventDefault(); enviarWhatsApp();">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                    <input type="text" id="cliente-nombre" required class="w-full bg-[#0a0a0a] border border-white/5 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-zinc-500 font-light" placeholder="Nombre completo">
-                    
-                    <input type="text" id="cliente-empresa" class="w-full bg-[#0a0a0a] border border-white/5 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-zinc-500 font-light" placeholder="Empresa o negocio">
-                    
-                    <input type="email" id="cliente-email" class="w-full bg-[#0a0a0a] border border-white/5 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-zinc-500 font-light" placeholder="Correo electrónico">
-                    
-                    <div class="relative">
-                        <select id="servicio" required class="w-full bg-[#0a0a0a] border border-white/5 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-zinc-500 appearance-none font-light">
-                            <option value="" disabled selected>Servicio de interés...</option>
-                            <option value="Desarrollo Web (PWAs)">Desarrollo Web (PWAs)</option>
-                            <option value="Acrílicos NFC / QR">Acrílicos NFC / QR</option>
-                            <option value="Streetwear & Custom">Streetwear & Custom</option>
-                            <option value="Otro">Otro</option>
-                        </select>
-                        <div class="absolute inset-y-0 right-0 flex items-center px-5 pointer-events-none text-zinc-600">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"></path></svg>
+                        <!-- Tarjeta de Perfil -->
+                        <div class="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 flex flex-col sm:flex-row items-center sm:items-start gap-6 max-w-lg hover:border-white/20 transition-colors">
+                            <div class="w-16 h-16 rounded-full bg-zinc-800 flex-shrink-0 border border-white/10 overflow-hidden flex items-center justify-center">
+                                <img src="./perfil_guayabera.png" alt="Diego - IA MAKERS" class="w-full h-full object-cover">
+                            </div>
+                            <p class="text-sm font-light text-zinc-400 text-center sm:text-left">
+                                Estoy disponible para proyectos enfocados, colaboraciones continuas y desarrollo tecnológico de hardware NFC y PWAs.
+                            </p>
                         </div>
                     </div>
                 </div>
-                
-                <div class="mb-6">
-                    <textarea id="cliente-detalles" rows="5" required class="w-full bg-[#0a0a0a] border border-white/5 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-zinc-500 font-light resize-none" placeholder="¿Cómo te podemos ayudar?"></textarea>
-                </div>
 
-                <!-- Casilla de Autorización Legal (Obligatoria) -->
-                <div class="mb-6 flex items-start gap-3">
-                    <input type="checkbox" id="aceptar-privacidad" required class="mt-1 w-4 h-4 rounded border-white/20 bg-[#0a0a0a] accent-white cursor-pointer">
-                    <label for="aceptar-privacidad" class="text-zinc-400 text-xs font-light leading-relaxed cursor-pointer">
-                        Autorizo a <strong class="text-white font-medium">IA MAKERS</strong> a utilizar mis datos para contactarme y elaborar mi cotización vía WhatsApp o correo, conforme al 
-                        <button type="button" onclick="togglePrivacidad(true)" class="text-white underline underline-offset-4 hover:text-zinc-300 transition-colors">
-                            Aviso de Privacidad
-                        </button>.
-                    </label>
-                </div>
+                <!-- Formulario en Grid -->
+                <div class="pt-12 border-t border-white/5">
+                    <h3 class="text-3xl md:text-4xl font-light tracking-tighter text-white mb-10">Inicia tu cotización</h3>
 
-                <div class="flex flex-col-reverse md:flex-row justify-between items-start md:items-center gap-6">
-                    <p class="text-zinc-600 text-xs font-light max-w-sm">
-                        Al enviar, serás redirigido a WhatsApp con los detalles de tu solicitud.
-                    </p>
-                    <button type="submit" class="bg-white text-black px-8 py-4 rounded-xl text-xs font-bold tracking-widest uppercase hover:bg-zinc-200 transition-all w-full md:w-auto">
-                        Enviar Mensaje
-                    </button>
-                </div>
-            </form>
-            
-            <div class="mt-16 flex flex-col sm:flex-row gap-10 md:gap-16 border-t border-white/5 pt-10">
-                <div>
-                    <p class="text-zinc-500 font-light text-xs uppercase tracking-widest mb-3">¿Prefieres email?</p>
-                    <a href="mailto:iamakersdj@gmail.com" class="text-white text-xl font-light underline decoration-zinc-800 underline-offset-8 hover:decoration-white transition-colors">
-                        iamakersdj@gmail.com
-                    </a>
-                </div>
-                <div>
-                    <p class="text-zinc-500 font-light text-xs uppercase tracking-widest mb-3">¿Atención directa?</p>
-                    <a href="https://wa.me/529982145011" target="_blank" class="text-white text-xl font-light underline decoration-zinc-800 underline-offset-8 hover:decoration-white transition-colors flex items-center gap-3 w-fit">
-                        +52 998 214 5011
-                        <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                    </a>
+                    <form id="whatsapp-form" class="max-w-4xl" onsubmit="event.preventDefault(); enviarWhatsApp();">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <input type="text" id="cliente-nombre" required class="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-zinc-400 font-light" placeholder="Nombre completo">
+                            <input type="text" id="cliente-empresa" class="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-zinc-400 font-light" placeholder="Empresa o negocio">
+                            <input type="email" id="cliente-email" class="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-zinc-400 font-light" placeholder="Correo electrónico">
+
+                            <div class="relative">
+                                <select id="servicio" required class="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-zinc-400 appearance-none font-light">
+                                    <option value="" disabled selected>Servicio de interés...</option>
+                                    <option value="Desarrollo Web (PWAs)">Desarrollo Web (PWAs)</option>
+                                    <option value="Acrílicos NFC / QR">Acrílicos NFC / QR</option>
+                                    <option value="Streetwear & Custom">Streetwear & Custom</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 flex items-center px-5 pointer-events-none text-zinc-500">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <textarea id="cliente-detalles" rows="5" required class="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-zinc-400 font-light resize-none" placeholder="¿Cómo te podemos ayudar?"></textarea>
+                        </div>
+
+                        <!-- Casilla de Autorización Legal -->
+                        <div class="mb-6 flex items-start gap-3">
+                            <input type="checkbox" id="aceptar-privacidad" required class="mt-1 w-4 h-4 rounded border-white/20 bg-[#0a0a0a] accent-white cursor-pointer">
+                            <label for="aceptar-privacidad" class="text-zinc-400 text-xs font-light leading-relaxed cursor-pointer">
+                                Autorizo a <strong class="text-white font-medium">IA MAKERS</strong> a utilizar mis datos para contactarme y elaborar mi cotización vía WhatsApp o correo, conforme al
+                                <button type="button" onclick="togglePrivacidad(true)" class="text-white underline underline-offset-4 hover:text-zinc-300 transition-colors">
+                                    Aviso de Privacidad
+                                </button>.
+                            </label>
+                        </div>
+
+                        <div class="flex flex-col-reverse md:flex-row justify-between items-start md:items-center gap-6">
+                            <p class="text-zinc-500 text-xs font-light max-w-sm">
+                                Al enviar, serás redirigido a WhatsApp con los detalles de tu solicitud.
+                            </p>
+                            <button type="submit" class="bg-white text-black px-8 py-4 rounded-xl text-xs font-bold tracking-widest uppercase hover:bg-zinc-200 transition-all w-full md:w-auto">
+                                Enviar Mensaje
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="mt-16 flex flex-col sm:flex-row gap-10 md:gap-16 border-t border-white/5 pt-10">
+                        <div>
+                            <p class="text-zinc-500 font-light text-xs uppercase tracking-widest mb-3">¿Prefieres email?</p>
+                            <a href="mailto:iamakersdj@gmail.com" class="text-white text-xl font-light underline decoration-zinc-800 underline-offset-8 hover:decoration-white transition-colors">
+                                iamakersdj@gmail.com
+                            </a>
+                        </div>
+                        <div>
+                            <p class="text-zinc-500 font-light text-xs uppercase tracking-widest mb-3">¿Atención directa?</p>
+                            <a href="https://wa.me/529982145011" target="_blank" rel="noopener noreferrer" class="text-white text-xl font-light underline decoration-zinc-800 underline-offset-8 hover:decoration-white transition-colors flex items-center gap-3 w-fit">
+                                +52 998 214 5011
+                                <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </div>
-</section>
+        </section>
     </main>
 
-    <!-- SCRIPTS -->
-    <!-- MODAL AVISO DE PRIVACIDAD (Estilo Fragment) -->
-   
-            
-            <!-- Encabezado -->
+    <!-- MODAL AVISO DE PRIVACIDAD -->
+    <div id="modal-privacidad" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="bg-[#0a0a0a] border border-white/10 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
             <div class="flex items-center justify-between p-6 border-b border-white/5">
                 <h3 class="text-xl font-medium text-white tracking-tight">Aviso de Privacidad</h3>
-                <button type="button" onclick="togglePrivacidad(false)" class="text-zinc-500 hover:text-white transition-colors p-1">
+                <button type="button" onclick="togglePrivacidad(false)" class="text-zinc-500 hover:text-white transition-colors p-1" aria-label="Cerrar aviso">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
 
-            <!-- Contenido Legal -->
             <div class="p-6 overflow-y-auto text-sm font-light text-zinc-400 space-y-4 leading-relaxed">
                 <p><strong class="text-white font-medium">1. Responsable de los datos:</strong> IA MAKERS, con domicilio en Mérida, Yucatán, México, es responsable del tratamiento y protección de los datos personales que nos proporciones a través de este sitio web.</p>
-                
                 <p><strong class="text-white font-medium">2. Datos que recabamos:</strong> Nombre completo, nombre de empresa o negocio, correo electrónico y detalles del proyecto o servicio solicitado.</p>
-                
                 <p><strong class="text-white font-medium">3. Finalidad del tratamiento:</strong> Tus datos serán utilizados exclusivamente para: (a) elaborar y enviar cotizaciones solicitadas, (b) dar seguimiento comercial vía WhatsApp o correo electrónico, y (c) gestionar la entrega de productos NFC/QR o desarrollo de software contratado. <strong class="text-white font-medium">Nunca venderemos ni compartiremos tus datos con terceros</strong> para fines publicitarios.</p>
-                
                 <p><strong class="text-white font-medium">4. Derechos ARCO:</strong> Conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), tienes derecho a Acceder, Rectificar, Cancelar u Oponerte al uso de tus datos en cualquier momento. Para ejercer estos derechos, envía un correo a <a href="mailto:iamakersdj@gmail.com" class="text-white underline">iamakersdj@gmail.com</a>.</p>
-                
                 <p class="text-xs text-zinc-500 pt-2 border-t border-white/5">Última actualización: Noviembre 2026.</p>
             </div>
 
-            <!-- Botón de cierre -->
             <div class="p-6 border-t border-white/5 flex justify-end">
                 <button type="button" onclick="togglePrivacidad(false)" class="bg-white text-black px-6 py-2.5 rounded-xl text-xs font-bold tracking-widest uppercase hover:bg-zinc-200 transition-colors">
                     Entendido
@@ -463,87 +415,87 @@ body::before {
             </div>
         </div>
     </div>
-    
+
+    <!-- SCRIPTS PRINCIPALES (Menú, Carrito, WhatsApp, Modal) -->
     <script>
-        // 1. Efecto Parallax de la Baraja 3D
-        window.addEventListener('scroll', () => {
-            if(window.innerWidth < 768) return; 
-            const scene = document.getElementById('scene-3d');
-            const scrolled = window.scrollY;
-            if(scene && scrolled < 800) {
-                scene.style.transform = `translateY(-${scrolled * 0.7}px)`;
-                scene.style.opacity = 1 - (scrolled / 500);
-            }
-        });
-
-        // 2. Animaciones de entrada (Reveal)
-        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.10 };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('active');
-                else entry.target.classList.remove('active');
-            });
-        }, observerOptions);
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        // 3. Menús y Carrito UI
-        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('translate-x-full'); }
-        function toggleCart(force = false) { 
-            const sb = document.getElementById('cart-sidebar');
-            if(force) sb.classList.remove('translate-x-full'); else sb.classList.toggle('translate-x-full');
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('translate-x-full');
         }
-        
-        // 4. Lógica del Formulario de Cotización
+
+        function toggleCart(force = false) {
+            const sb = document.getElementById('cart-sidebar');
+            if (force) sb.classList.remove('translate-x-full');
+            else sb.classList.toggle('translate-x-full');
+        }
+
         function enviarWhatsApp() {
             const nombre = document.getElementById('cliente-nombre').value;
             const empresa = document.getElementById('cliente-empresa').value;
             const detalles = document.getElementById('cliente-detalles').value;
             const servicioSeleccionado = document.getElementById('servicio').value;
-            const telefonoIA = "529982145011"; 
-            
+            const telefonoIA = "529982145011";
+
             let mensaje = `Hola IA MAKERS, soy *${nombre}*`;
             if (empresa) mensaje += ` de *${empresa}*`;
             mensaje += `.%0A%0AMe interesa cotizar:%0A*${servicioSeleccionado}*%0A%0ADetalles del proyecto:%0A_${detalles}_`;
-            
+
             window.open(`https://wa.me/${telefonoIA}?text=${mensaje}`, '_blank');
         }
 
-        // 5. Lógica del Carrito de Compras
         let cart = JSON.parse(localStorage.getItem('iamakers_cart')) || [];
-        
+
         function updateCartUI() {
             const container = document.getElementById('cart-items');
-            let total = 0, items = 0; container.innerHTML = '';
-            if(cart.length === 0) container.innerHTML = '<p class="text-zinc-600 text-sm">Carrito vacío.</p>';
+            let total = 0, items = 0;
+            container.innerHTML = '';
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-zinc-600 text-sm">Carrito vacío.</p>';
+            }
             cart.forEach((i, idx) => {
-                const sub = i.price * i.quantity; total += sub; items += i.quantity;
-                container.innerHTML += `<div class="bg-[#050505] p-4 rounded-xl border border-white/5 mb-3"><div class="flex justify-between"><span class="text-sm font-medium">${i.name}</span><span class="text-sm">$${sub}</span></div><div class="flex gap-3 mt-2"><button onclick="changeQuantity(${idx}, -1)" class="px-2 text-zinc-400">-</button><span class="text-sm">${i.quantity}</span><button onclick="changeQuantity(${idx}, 1)" class="px-2 text-zinc-400">+</button><button onclick="removeItem(${idx})" class="ml-auto text-xs text-zinc-600 underline">Quitar</button></div></div>`;
+                const sub = i.price * i.quantity;
+                total += sub;
+                items += i.quantity;
+                container.innerHTML += `<div class="bg-[#050505] p-4 rounded-xl border border-white/5 mb-3"><div class="flex justify-between"><span class="text-sm font-medium">${i.name}</span><span class="text-sm">$${sub}</span></div><div class="flex gap-3 mt-2"><button type="button" onclick="changeQuantity(${idx}, -1)" class="px-2 text-zinc-400 hover:text-white">-</button><span class="text-sm">${i.quantity}</span><button type="button" onclick="changeQuantity(${idx}, 1)" class="px-2 text-zinc-400 hover:text-white">+</button><button type="button" onclick="removeItem(${idx})" class="ml-auto text-xs text-zinc-500 underline hover:text-white">Quitar</button></div></div>`;
             });
             document.getElementById('cart-total').textContent = `$${total} MXN`;
             document.getElementById('cart-count').textContent = items;
             document.getElementById('cart-count').style.opacity = items > 0 ? 1 : 0;
             localStorage.setItem('iamakers_cart', JSON.stringify(cart));
         }
-        
+
         function addToCart(name, price) {
             const ex = cart.find(i => i.name === name);
-            if(ex) ex.quantity++; else cart.push({name, price, quantity: 1});
-            updateCartUI(); toggleCart(true);
+            if (ex) ex.quantity++;
+            else cart.push({ name, price, quantity: 1 });
+            updateCartUI();
+            toggleCart(true);
         }
-        
-        function changeQuantity(idx, d) { cart[idx].quantity += d; if(cart[idx].quantity <= 0) cart.splice(idx, 1); updateCartUI(); }
-        
-        function removeItem(idx) { cart.splice(idx, 1); updateCartUI(); }
-        
+
+        function changeQuantity(idx, d) {
+            cart[idx].quantity += d;
+            if (cart[idx].quantity <= 0) cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function removeItem(idx) {
+            cart.splice(idx, 1);
+            updateCartUI();
+        }
+
         function sendCartToWhatsApp() {
-            if(cart.length === 0) return;
+            if (cart.length === 0) return;
             let msg = `*NUEVO PEDIDO - IA MAKERS*%0A%0A`, tot = 0;
-            cart.forEach(i => { const sub = i.price * i.quantity; tot += sub; msg += `${i.quantity}x ${i.name} - $${sub} MXN%0A`; });
+            cart.forEach(i => {
+                const sub = i.price * i.quantity;
+                tot += sub;
+                msg += `${i.quantity}x ${i.name} - $${sub} MXN%0A`;
+            });
             window.open(`https://wa.me/529982145011?text=${msg}%0A*Total: $${tot} MXN*`, '_blank');
         }
-        
+
         updateCartUI();
-    // 6. Modal de Aviso de Privacidad
+
+        // Modal de Aviso de Privacidad
         const modalPrivacidad = document.getElementById('modal-privacidad');
 
         const togglePrivacidad = (mostrar) => {
@@ -561,9 +513,9 @@ body::before {
                 togglePrivacidad(false);
             }
         });
-    
     </script>
-<!-- CASCADA 3D DE ACRÍLICOS (Estilo Fragment + Scroll Infinito) -->
+
+    <!-- CASCADA 3D DE ACRÍLICOS (Three.js + Scroll Infinito) -->
     <script type="module">
         import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
@@ -584,7 +536,6 @@ body::before {
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.25;
 
-        // Iluminación de estudio para reflejos metálicos/acrílicos
         scene.add(new THREE.AmbientLight(0xffffff, 0.7));
 
         const topLight = new THREE.DirectionalLight(0xffffff, 3.0);
@@ -599,7 +550,6 @@ body::before {
         accentLight.position.set(3, 2, 5);
         scene.add(accentLight);
 
-        // Función para crear un rectángulo con esquinas redondeadas
         const createRoundedRect = (w, h, r) => {
             const s = new THREE.Shape();
             const x = -w / 2, y = -h / 2;
@@ -615,7 +565,6 @@ body::before {
             return s;
         };
 
-        // Geometría 3D del cuerpo del acrílico (con biselado elegante)
         const cardW = 2.0, cardH = 2.6, radius = 0.22;
         const shape = createRoundedRect(cardW, cardH, radius);
 
@@ -628,10 +577,8 @@ body::before {
         });
         bodyGeo.center();
 
-        // Geometría frontal para tus imágenes (con UVs normalizados 0 a 1)
         const faceGeo = new THREE.PlaneGeometry(cardW * 0.86, cardH * 0.86);
 
-        // Material oscuro tipo acrílico/aluminio cepillado para el cuerpo
         const bodyMat = new THREE.MeshPhysicalMaterial({
             color: 0x121215,
             metalness: 0.75,
@@ -640,7 +587,6 @@ body::before {
             clearcoatRoughness: 0.08
         });
 
-        // Cargar tus 5 acrílicos reales
         const loader = new THREE.TextureLoader();
         const imagePaths = [
             './acrilico1.png',
@@ -655,7 +601,6 @@ body::before {
             return tex;
         });
 
-        // Ruta curva 3D en cascada (idéntica a la diagonal de Fragment)
         const curve = new THREE.CatmullRomCurve3([
             new THREE.Vector3(-4.5, 5.2, -3.5),
             new THREE.Vector3(-1.2, 2.6, -1.0),
@@ -664,7 +609,6 @@ body::before {
             new THREE.Vector3(7.5, -2.8, -3.8)
         ]);
 
-        // Crear 12 placas en fila continua
         const totalCards = 12;
         const cards = [];
         const cascadeGroup = new THREE.Group();
@@ -672,12 +616,9 @@ body::before {
 
         for (let i = 0; i < totalCards; i++) {
             const cardGroup = new THREE.Group();
-
-            // Cuerpo 3D biselado
             const body = new THREE.Mesh(bodyGeo, bodyMat);
             cardGroup.add(body);
 
-            // Cara frontal con tu diseño de acrílico
             const tex = textures[i % textures.length];
             const faceMat = new THREE.MeshStandardMaterial({
                 map: tex,
@@ -693,7 +634,6 @@ body::before {
             cards.push({ mesh: cardGroup, offset: i / totalCards });
         }
 
-        // Control de Scroll e inercia suave
         let targetScroll = 0;
         let currentScroll = 0;
         const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
@@ -728,28 +668,22 @@ body::before {
             mouse.x = lerp(mouse.x, mouse.targetX, 0.04);
             mouse.y = lerp(mouse.y, mouse.targetY, 0.04);
 
-            // Ajuste responsivo para celular
             const isMobile = window.innerWidth < 768;
             cascadeGroup.scale.setScalar(isMobile ? 0.62 : 1.0);
             cascadeGroup.position.x = isMobile ? -0.4 : 0.6;
 
-            // Parallax sutil con el cursor
             cascadeGroup.rotation.y = mouse.x * 0.12;
             cascadeGroup.rotation.x = -mouse.y * 0.08;
 
-            // Avanzar cada acrílico a lo largo de la curva según el scroll
             cards.forEach(({ mesh, offset }) => {
-                // El * 1.8 controla qué tan rápido desfilan al bajar
                 const t = (offset + currentScroll * 1.8 + elapsed * 0.012) % 1;
                 const pos = curve.getPointAt(t);
                 mesh.position.copy(pos);
 
-                // Rotación escalonada estilo abanico 3D
                 mesh.rotation.y = -0.55 + t * 0.85;
                 mesh.rotation.x = 0.25 - t * 0.35;
                 mesh.rotation.z = -0.18 + Math.sin(t * Math.PI) * 0.12;
 
-                // Desvanecer suavemente en los extremos de la curva
                 const edgeFade = Math.sin(t * Math.PI);
                 mesh.scale.setScalar(0.7 + edgeFade * 0.35);
             });
@@ -759,101 +693,132 @@ body::before {
 
         animate();
     </script>
-<!-- MOTOR DE ANIMACIONES AL SCROLL (GSAP + ScrollTrigger) -->
+
+    <!-- MOTOR DE ANIMACIONES AL SCROLL (GSAP + ScrollTrigger) -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script>
         gsap.registerPlugin(ScrollTrigger);
 
-        // 1. Títulos que se "arman" con perspectiva 3D y desenfoque al bajar
-        gsap.utils.toArray('section h2, section h3').forEach((heading) => {
-            gsap.from(heading, {
-                y: 60,
-                opacity: 0,
-                rotateX: 25,
-                filter: 'blur(8px)',
-                transformPerspective: 800,
-                duration: 1.1,
-                ease: 'power4.out',
-                scrollTrigger: {
-                    trigger: heading,
-                    start: 'top 85%',
-                    toggleActions: 'play none none reverse'
-                }
-            });
+        // 1. Barra láser de progreso
+        gsap.to('#scroll-progress', {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: document.body,
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 0.2
+            }
         });
 
-        // 2. Párrafos entrando con deslizamiento suave
-        gsap.utils.toArray('section p').forEach((p) => {
-            gsap.from(p, {
-                y: 30,
-                opacity: 0,
-                duration: 0.9,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: p,
-                    start: 'top 88%',
-                    toggleActions: 'play none none reverse'
-                }
-            });
+        // 2. Atenuación inteligente de los acrílicos 3D al bajar para máxima legibilidad
+        gsap.to('#webgl-bg', {
+            opacity: 0.25,
+            filter: 'blur(3px)',
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '#hero',
+                start: 'center top',
+                end: 'bottom top',
+                scrub: true
+            }
         });
 
-        // 3. Imágenes (Smart Tags, Streetwear, etc.) con efecto cortina + zoom cinematográfico
-        gsap.utils.toArray('section img').forEach((img) => {
-            // Evitar afectar el logo o los acrílicos de la baraja 3D
-            if (img.closest('.deck-container') || img.closest('nav')) return;
-
-            gsap.fromTo(img,
-                { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.18, opacity: 0.4 },
+        // 3. Títulos con entrada cinemática en perspectiva 3D
+        gsap.utils.toArray('section:not(#hero) h2, section:not(#hero) h3').forEach((heading) => {
+            gsap.fromTo(heading,
+                { y: 50, opacity: 0, rotateX: 25, filter: 'blur(6px)', transformPerspective: 900 },
                 {
-                    clipPath: 'inset(0% 0% 0% 0%)',
-                    scale: 1,
+                    y: 0,
                     opacity: 1,
-                    duration: 1.3,
-                    ease: 'expo.out',
+                    rotateX: 0,
+                    filter: 'blur(0px)',
+                    duration: 1,
+                    ease: 'power4.out',
                     scrollTrigger: {
-                        trigger: img,
-                        start: 'top 85%',
-                        toggleActions: 'play none none reverse'
+                        trigger: heading,
+                        start: 'top 88%',
+                        once: true
                     }
                 }
             );
         });
 
-        // 4. Tarjetas y bloques de servicios/tienda ensamblándose en cascada (izquierda/derecha alternados)
-        gsap.utils.toArray('section .grid > div, .fragment-card').forEach((card, i) => {
-            const fromX = i % 2 === 0 ? -40 : 40;
-            gsap.from(card, {
-                x: fromX,
-                y: 45,
-                opacity: 0,
-                scale: 0.94,
-                duration: 1,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: card,
-                    start: 'top 86%',
-                    toggleActions: 'play none none reverse'
+        // 4. Ensamblaje 3D + Spotlight en tarjetas (Métricas, Ecosistemas PWA y Tienda)
+        const cards = gsap.utils.toArray('#about .grid > div, #portafolio .grid > div, #tienda .grid > div');
+        cards.forEach((card, i) => {
+            card.classList.add('interactive-card');
+
+            gsap.fromTo(card,
+                { y: 60, opacity: 0, scale: 0.92, rotateY: i % 2 === 0 ? -8 : 8, transformPerspective: 1000 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    scale: 1,
+                    rotateY: 0,
+                    duration: 0.95,
+                    ease: 'expo.out',
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 90%',
+                        once: true
+                    }
                 }
+            );
+
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rx = ((y / rect.height) - 0.5) * -8;
+                const ry = ((x / rect.width) - 0.5) * 8;
+
+                card.style.setProperty('--mx', `${x}px`);
+                card.style.setProperty('--my', `${y}px`);
+                gsap.to(card, { rotateX: rx, rotateY: ry, duration: 0.35, ease: 'power2.out', transformPerspective: 900 });
+            });
+
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.6, ease: 'elastic.out(1, 0.5)' });
             });
         });
 
-        // 5. Efecto de profundidad (parallax) en la sección de cotización ligada directo al scroll
-        const formSection = document.querySelector('#whatsapp-form');
-        if (formSection) {
-            gsap.from(formSection.querySelectorAll('input, select, textarea, button'), {
-                y: 25,
-                opacity: 0,
-                stagger: 0.07,
-                duration: 0.7,
-                ease: 'power2.out',
-                scrollTrigger: {
-                    trigger: formSection,
-                    start: 'top 82%',
-                    toggleActions: 'play none none reverse'
+        // 5. Imágenes con revelado tipo cortina + zoom suave
+        gsap.utils.toArray('section img').forEach((img) => {
+            if (img.closest('nav') || img.closest('header')) return;
+
+            gsap.fromTo(img,
+                { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.15, opacity: 0.2 },
+                {
+                    clipPath: 'inset(0% 0% 0% 0%)',
+                    scale: 1,
+                    opacity: 1,
+                    duration: 1.25,
+                    ease: 'expo.out',
+                    scrollTrigger: {
+                        trigger: img,
+                        start: 'top 88%',
+                        once: true
+                    }
                 }
+            );
+        });
+
+        // 6. Botones Magnéticos
+        const magneticBtns = document.querySelectorAll('#hero button, #whatsapp-form button[type="submit"]');
+        magneticBtns.forEach((btn) => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+                const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+                gsap.to(btn, { x: dx, y: dy, duration: 0.3, ease: 'power2.out' });
             });
-        }
+
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+            });
+        });
     </script>
 </body>
 </html>
